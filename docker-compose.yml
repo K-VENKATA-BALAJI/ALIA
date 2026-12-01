@@ -1,0 +1,29 @@
+# Production-like local run:  docker compose up --build   ->  http://localhost:8000
+# Secrets come from ./.env (copy .env.example). Never commit .env.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: alia
+      POSTGRES_USER: alia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alia -d alia"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://alia:${POSTGRES_PASSWORD}@db:5432/alia
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

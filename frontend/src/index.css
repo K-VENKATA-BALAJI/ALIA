@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif", serif;
+
+  --color-ink-950: #0b1630;
+  --color-ink-900: #13254a;
+  --color-ink-800: #1c3463;
+  --color-ink-700: #27457f;
+  --color-ink-600: #345a9f;
+  --color-ink-100: #e6ecf7;
+  --color-ink-50: #f3f6fb;
+
+  --color-brass-600: #a8741c;
+  --color-brass-500: #c48a2b;
+  --color-brass-400: #e0b25a;
+  --color-brass-100: #fbf1dd;
+
+  --color-paper: #f7f6f2;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-slate-800 antialiased;
+  }
+  ::selection {
+    @apply bg-brass-400/40;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink-600;
+  }
+}
+
+/* Search hits inside the document reader */
+mark.hit {
+  @apply rounded-sm bg-brass-400/50 text-inherit;
+}
+mark.hit-active {
+  @apply bg-brass-500 text-white;
+}
