@@ -102,3 +102,11 @@ Production checklist:
 Email verification & password reset · drafting (bail application, legal notice, written statement) to Word ·
 hearing-date reminders on WhatsApp · citation verification against a judgment database · chamber/firm seats ·
 Redis-backed job queue and rate limiter for multi-instance scaling.
+
+## License
+
+Copyright (C) 2026 Venkata Balaji Kambala
+
+ALIA is free software: you can redistribute it and/or modify it under the terms of the
+[GNU Affero General Public License v3.0](LICENSE). If you run a modified version as a
+network service, you must make your modified source code available to its users.
